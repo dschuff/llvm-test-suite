@@ -79,6 +79,171 @@ StatParameters  statistics,  *stats = &statistics;
 SNRParameters   snrs,        *snr   = &snrs;
 Decoders decoders, *decs=&decoders;
 
+Picture *top_pic;
+Picture *bottom_pic;
+Picture *frame_pic;
+Picture *frame_pic_1;
+Picture *frame_pic_2;
+Picture *frame_pic_3;
+Picture *frame_pic_si;
+
+#ifdef _LEAKYBUCKET_
+long *Bit_Buffer;
+#endif
+
+imgpel **imgY_org;
+imgpel ***imgUV_org;
+int    **imgY_sub_tmp;
+
+int **PicPos;
+unsigned int log2_max_frame_num_minus4;
+unsigned int log2_max_pic_order_cnt_lsb_minus4;
+
+time_t  me_tot_time,me_time;
+pic_parameter_set_rbsp_t *active_pps;
+seq_parameter_set_rbsp_t *active_sps;
+
+int dsr_new_search_range;
+int mb_adaptive;
+int MBPairIsField;
+
+int ***wp_weight;
+int ***wp_offset;
+int ****wbp_weight;
+int luma_log_weight_denom;
+int chroma_log_weight_denom;
+int wp_luma_round;
+int wp_chroma_round;
+
+imgpel   **imgY_org_top;
+imgpel   **imgY_org_bot;
+imgpel  ***imgUV_org_top;
+imgpel  ***imgUV_org_bot;
+imgpel   **imgY_org_frm;
+imgpel  ***imgUV_org_frm;
+imgpel   **imgY_com;
+imgpel  ***imgUV_com;
+
+signed char ***direct_ref_idx;
+signed char **direct_pdir;
+
+byte **pixel_map;
+byte **refresh_map;
+int intras;
+
+int  frame_ctr[5];
+int  frame_no, nextP_tr_fld, nextP_tr_frm;
+
+time_t  tot_time;
+
+char errortext[ET_SIZE];
+
+signed char b8_ipredmode8x8[4][4], b8_intra_pred_modes8x8[16];
+
+int Bytes_After_Header;
+int **lrec ;
+int ***lrec_uv;
+int si_frame_indicator;
+int sp2_frame_indicator;
+int number_sp2_frames;
+int giRDOpt_B8OnlyFlag;
+
+#ifdef BEST_NZ_COEFF
+int gaaiMBAFF_NZCoeff[4][12];
+#endif
+
+imgpel **imgY_tmp;
+imgpel **imgUV_tmp[2];
+int frameNuminGOP;
+int redundant_coding;
+int key_frame;
+int redundant_ref_idx;
+
+int img_pad_size_uv_x;
+int img_pad_size_uv_y;
+
+unsigned char chroma_mask_mv_y;
+unsigned char chroma_mask_mv_x;
+int chroma_shift_y, chroma_shift_x;
+int shift_cr_x, shift_cr_y;
+int img_padded_size_x;
+int img_cr_padded_size_x;
+
+int start_me_refinement_hp;
+int start_me_refinement_qp;
+
+GOP_DATA *gop_structure;
+RD_DATA *rdopt;
+RD_DATA rddata_top_frame_mb, rddata_bot_frame_mb;
+RD_DATA rddata_top_field_mb, rddata_bot_field_mb;
+
+FILE *p_stat;
+FILE *p_log;
+FILE *p_trace;
+int  p_in;
+int  p_dec;
+void (*encode_one_macroblock) (void);
+
+void (*getNeighbour)(unsigned int curr_mb_nr, int xN, int yN, int is_chroma, PixelPos *pix);
+void (*get_mb_block_pos) (int mb_addr, int *x, int*y);
+int (*WriteNALU)(NALU_t *n);
+
+rc_quadratic *quadratic_RC;
+rc_quadratic *quadratic_RC_init, *quadratic_RC_best;
+
+rc_generic   *generic_RC;
+rc_generic   *generic_RC_init,   *generic_RC_best;
+int    diffy[16][16];
+int    qp_mbaff[2][2];
+int    delta_qp_mbaff[2][2];
+
+int height_pad, width_pad;
+int height_pad_cr, width_pad_cr;
+
+Boolean seiHasBufferingPeriod_info;
+bufferingperiod_information_struct seiBufferingPeriod;
+Boolean seiHasPicTiming_info;
+pictiming_information_struct seiPicTiming;
+
+InputParameters configinput;
+int  (*updateQP)(rc_quadratic *prc, int topfield);
+
+byte **McostState;
+byte **SearchState;
+int ****fastme_ref_cost;
+int ***fastme_l0_cost;
+int ***fastme_l1_cost;
+int ***fastme_l0_cost_bipred;
+int ***fastme_l1_cost_bipred;
+int bipred_flag;
+int **fastme_best_cost;
+int pred_SAD;
+int pred_MV_ref[2], pred_MV_uplayer[2];
+int UMHEX_blocktype;
+int predict_point[5][2];
+int SAD_a,SAD_b,SAD_c,SAD_d;
+int Threshold_DSR_MB[8];
+float  Bsize[8];
+float AlphaFourth_1[8];
+float AlphaFourth_2[8];
+byte *flag_intra;
+int  flag_intra_SAD;
+
+unsigned short  SymmetricalCrossSearchThreshold1;
+unsigned short  SymmetricalCrossSearchThreshold2;
+unsigned short  ConvergeThreshold;
+unsigned short  SubPelThreshold1;
+unsigned short  SubPelThreshold3;
+byte  **smpUMHEX_SearchState;
+int  ***smpUMHEX_l0_cost;
+int  ***smpUMHEX_l1_cost;
+byte   *smpUMHEX_flag_intra;
+int     smpUMHEX_flag_intra_SAD;
+int     smpUMHEX_pred_SAD_uplayer;
+short   smpUMHEX_pred_MV_uplayer_X;
+short   smpUMHEX_pred_MV_uplayer_Y;
+
+
 static void information_init(void);
 
 #ifdef _ADAPT_LAST_GROUP_

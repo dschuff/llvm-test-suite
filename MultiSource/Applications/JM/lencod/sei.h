@@ -278,8 +278,8 @@ typedef struct
   Bitstream *data;
   int payloadSize;
 } bufferingperiod_information_struct;
-Boolean seiHasBufferingPeriod_info;
-bufferingperiod_information_struct seiBufferingPeriod;
+extern Boolean seiHasBufferingPeriod_info;
+extern bufferingperiod_information_struct seiBufferingPeriod;
 
 void InitBufferingPeriod();
 void ClearBufferingPeriod();
@@ -312,8 +312,8 @@ typedef struct
   Bitstream *data;
   int payloadSize;
 } pictiming_information_struct;
-Boolean seiHasPicTiming_info;
-pictiming_information_struct seiPicTiming;
+extern Boolean seiHasPicTiming_info;
+extern pictiming_information_struct seiPicTiming;
 
 void InitPicTiming();
 void ClearPicTiming();

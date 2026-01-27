@@ -55,7 +55,7 @@ enum {
   YUV420 = 1,
   YUV422 = 2,
   YUV444 = 3
-} color_formats;
+};
 
 enum {
   LIST_0 = 0,
@@ -484,80 +484,80 @@ typedef struct
   float distortion_v;
 } Picture;
 
-Picture *top_pic;
-Picture *bottom_pic;
-Picture *frame_pic;
-Picture *frame_pic_1;
-Picture *frame_pic_2;
-Picture *frame_pic_3;
-Picture *frame_pic_si;
+extern Picture *top_pic;
+extern Picture *bottom_pic;
+extern Picture *frame_pic;
+extern Picture *frame_pic_1;
+extern Picture *frame_pic_2;
+extern Picture *frame_pic_3;
+extern Picture *frame_pic_si;
 
 #ifdef _LEAKYBUCKET_
-long *Bit_Buffer;
+extern long *Bit_Buffer;
 #endif
 
 // global picture format dependend buffers, mem allocation in image.c
-imgpel **imgY_org;           //!< Reference luma image
-imgpel ***imgUV_org;         //!< Reference chroma image
-int    **imgY_sub_tmp;       //!< Y picture temporary component (Quarter pel)
+extern imgpel **imgY_org;           //!< Reference luma image
+extern imgpel ***imgUV_org;         //!< Reference chroma image
+extern int    **imgY_sub_tmp;       //!< Y picture temporary component (Quarter pel)
 
-int **PicPos;
-unsigned int log2_max_frame_num_minus4;
-unsigned int log2_max_pic_order_cnt_lsb_minus4;
+extern int **PicPos;
+extern unsigned int log2_max_frame_num_minus4;
+extern unsigned int log2_max_pic_order_cnt_lsb_minus4;
 
-time_t  me_tot_time,me_time;
-pic_parameter_set_rbsp_t *active_pps;
-seq_parameter_set_rbsp_t *active_sps;
+extern time_t  me_tot_time,me_time;
+extern pic_parameter_set_rbsp_t *active_pps;
+extern seq_parameter_set_rbsp_t *active_sps;
 
 
-int dsr_new_search_range; //!<Dynamic Search Range.
+extern int dsr_new_search_range; //!<Dynamic Search Range.
 //////////////////////////////////////////////////////////////////////////
 // B pictures
 // motion vector : forward, backward, direct
-int  mb_adaptive;       //!< For MB level field/frame coding tools
-int  MBPairIsField;     //!< For MB level field/frame coding tools
+extern int  mb_adaptive;       //!< For MB level field/frame coding tools
+extern int  MBPairIsField;     //!< For MB level field/frame coding tools
 
 
 //Weighted prediction
-int ***wp_weight;  // weight in [list][index][component] order
-int ***wp_offset;  // offset in [list][index][component] order
-int ****wbp_weight;  // weight in [list][fwd_index][bwd_idx][component] order
-int luma_log_weight_denom;
-int chroma_log_weight_denom;
-int wp_luma_round;
-int wp_chroma_round;
+extern int ***wp_weight;  // weight in [list][index][component] order
+extern int ***wp_offset;  // offset in [list][index][component] order
+extern int ****wbp_weight;  // weight in [list][fwd_index][bwd_idx][component] order
+extern int luma_log_weight_denom;
+extern int chroma_log_weight_denom;
+extern int wp_luma_round;
+extern int wp_chroma_round;
 
 // global picture format dependend buffers, mem allocation in image.c (field picture)
-imgpel   **imgY_org_top;
-imgpel   **imgY_org_bot;
+extern imgpel   **imgY_org_top;
+extern imgpel   **imgY_org_bot;
 
-imgpel  ***imgUV_org_top;
-imgpel  ***imgUV_org_bot;
+extern imgpel  ***imgUV_org_top;
+extern imgpel  ***imgUV_org_bot;
 
-imgpel   **imgY_org_frm;
-imgpel  ***imgUV_org_frm;
+extern imgpel   **imgY_org_frm;
+extern imgpel  ***imgUV_org_frm;
 
-imgpel   **imgY_com;               //!< Encoded luma images
-imgpel  ***imgUV_com;              //!< Encoded croma images
+extern imgpel   **imgY_com;               //!< Encoded luma images
+extern imgpel  ***imgUV_com;              //!< Encoded croma images
 
-signed char ***direct_ref_idx;     //!< direct mode reference index buffer
-signed char **direct_pdir;         //!< direct mode reference index buffer
+extern signed char ***direct_ref_idx;     //!< direct mode reference index buffer
+extern signed char **direct_pdir;         //!< direct mode reference index buffer
 
 // Buffers for rd optimization with packet losses, Dim. Kontopodis
-byte **pixel_map;   //!< Shows the latest reference frame that is reliable for each pixel
-byte **refresh_map; //!< Stores the new values for pixel_map
-int intras;         //!< Counts the intra updates in each frame.
+extern byte **pixel_map;   //!< Shows the latest reference frame that is reliable for each pixel
+extern byte **refresh_map; //!< Stores the new values for pixel_map
+extern int intras;         //!< Counts the intra updates in each frame.
 
-int  frame_ctr[5];
-int  frame_no, nextP_tr_fld, nextP_tr_frm;
+extern int  frame_ctr[5];
+extern int  frame_no, nextP_tr_fld, nextP_tr_frm;
 
-time_t  tot_time;
+extern time_t  tot_time;
 
 #define ET_SIZE 300      //!< size of error text buffer
-char errortext[ET_SIZE]; //!< buffer for error message for exit with error()
+extern char errortext[ET_SIZE]; //!< buffer for error message for exit with error()
 
 // Residue Color Transform
-signed char b8_ipredmode8x8[4][4], b8_intra_pred_modes8x8[16];
+extern signed char b8_ipredmode8x8[4][4], b8_intra_pred_modes8x8[16];
 
 //! Info for the "decoders-in-the-encoder" used for rdoptimization with packet losses
 typedef struct
@@ -1227,10 +1227,10 @@ typedef struct
   int    best_mcost[2];
 } RD_PARAMS;
 
-GOP_DATA *gop_structure;
-RD_DATA *rdopt;
-RD_DATA rddata_top_frame_mb, rddata_bot_frame_mb; //!< For MB level field/frame coding tools
-RD_DATA rddata_top_field_mb, rddata_bot_field_mb; //!< For MB level field/frame coding tools
+extern GOP_DATA *gop_structure;
+extern RD_DATA *rdopt;
+extern RD_DATA rddata_top_frame_mb, rddata_bot_frame_mb; //!< For MB level field/frame coding tools
+extern RD_DATA rddata_top_field_mb, rddata_bot_field_mb; //!< For MB level field/frame coding tools
 
 extern InputParameters *input;
 extern ImageParameters *img;
@@ -1239,11 +1239,11 @@ extern StatParameters  *stats;
 extern SNRParameters *snr;
 
 // files
-FILE *p_stat;                    //!< status file for the last encoding session
-FILE *p_log;                     //!< SNR file
-FILE *p_trace;                   //!< Trace file
-int  p_in;                       //!< original YUV file handle
-int  p_dec;                      //!< decoded image file handle
+extern FILE *p_stat;                    //!< status file for the last encoding session
+extern FILE *p_log;                     //!< SNR file
+extern FILE *p_trace;                   //!< Trace file
+extern int  p_in;                       //!< original YUV file handle
+extern int  p_dec;                      //!< decoded image file handle
 
 
 /***********************************************************************
@@ -1274,7 +1274,7 @@ int  distortion8x8(int*);
 
 extern int*   refbits;
 extern int**** motion_cost;
-double *mb16x16_cost_frame;
+extern double *mb16x16_cost_frame;
 
 void  Get_Direct_Motion_Vectors (void);
 void  PartitionMotionSearch     (int, int, int*);
@@ -1405,7 +1405,7 @@ void AllocNalPayloadBuffer(void);
 void FreeNalPayloadBuffer(void);
 void SODBtoRBSP(Bitstream *currStream);
 int RBSPtoEBSP(byte *streamBuffer, int begin_bytepos, int end_bytepos, int min_num_bytes);
-int Bytes_After_Header;
+extern int Bytes_After_Header;
 
 // Fast ME enable
 int BlockMotionSearch (short,int,int,int,int,int, int*);
@@ -1414,7 +1414,7 @@ void encode_one_macroblock_low (void);
 void encode_one_macroblock_high (void);
 void encode_one_macroblock_highfast (void);
 void encode_one_macroblock_highloss (void);
-void (*encode_one_macroblock) (void);
+extern void (*encode_one_macroblock) (void);
 
 
 void set_chroma_qp(Macroblock *currMB);
@@ -1433,43 +1433,43 @@ int  dct_luma_sp2(int pos_mb1,int pos_mb2,int *cnt_nonz);
 int  dct_chroma_sp2(int ,int);
 
 int check_for_SI16(void);
-int **lrec ;
-int ***lrec_uv;
-int si_frame_indicator;
+extern int **lrec ;
+extern int ***lrec_uv;
+extern int si_frame_indicator;
 
-int sp2_frame_indicator;
-int number_sp2_frames;
+extern int sp2_frame_indicator;
+extern int number_sp2_frames;
 //#define sp_output_indicator 0 //will be in the config file
 //#define sp_output_filename "sp_stored.txt" // will be in the config file
 void output_SP_coefficients(void);
 void read_SP_coefficients(void);
 
-int giRDOpt_B8OnlyFlag;
+extern int giRDOpt_B8OnlyFlag;
 
 #ifdef BEST_NZ_COEFF
-int gaaiMBAFF_NZCoeff[4][12];
+extern int gaaiMBAFF_NZCoeff[4][12];
 #endif
 
 // Redundant picture
-imgpel **imgY_tmp;
-imgpel **imgUV_tmp[2];
-int frameNuminGOP;
-int redundant_coding;
-int key_frame;
-int redundant_ref_idx;
+extern imgpel **imgY_tmp;
+extern imgpel **imgUV_tmp[2];
+extern int frameNuminGOP;
+extern int redundant_coding;
+extern int key_frame;
+extern int redundant_ref_idx;
 void Init_redundant_frame(void);
 void Set_redundant_frame(void);
 void encode_one_redundant_frame(void);
 
-int img_pad_size_uv_x;
-int img_pad_size_uv_y;
+extern int img_pad_size_uv_x;
+extern int img_pad_size_uv_y;
 
-unsigned char chroma_mask_mv_y;
-unsigned char chroma_mask_mv_x;
-int chroma_shift_y, chroma_shift_x;
-int shift_cr_x, shift_cr_y;
-int img_padded_size_x;
-int img_cr_padded_size_x;
+extern unsigned char chroma_mask_mv_y;
+extern unsigned char chroma_mask_mv_x;
+extern int chroma_shift_y, chroma_shift_x;
+extern int shift_cr_x, shift_cr_y;
+extern int img_padded_size_x;
+extern int img_cr_padded_size_x;
 
 // struct with pointers to the sub-images
 typedef struct {
@@ -1477,8 +1477,8 @@ typedef struct {
   imgpel ****crcb[2]; // component 2 (usually U/V, Y/Z, or G/B)
 } SubImageContainer;
 
-int start_me_refinement_hp; // if set then recheck the center position when doing half-pel motion refinement
-int start_me_refinement_qp; // if set then recheck the center position when doing quarter-pel motion refinement
+extern int start_me_refinement_hp; // if set then recheck the center position when doing half-pel motion refinement
+extern int start_me_refinement_qp; // if set then recheck the center position when doing quarter-pel motion refinement
 
 #endif
 

@@ -141,7 +141,7 @@ void updateQPInterlaceBU( rc_quadratic *prc );
 void updateModelQPFrame( rc_quadratic *prc, int m_Bits );
 
 void updateRCModel (rc_quadratic *prc);
-int  (*updateQP)(rc_quadratic *prc, int topfield);
+extern int  (*updateQP)(rc_quadratic *prc, int topfield);
 int  updateQPRC0(rc_quadratic *prc, int topfield);
 int  updateQPRC1(rc_quadratic *prc, int topfield);
 int  updateQPRC2(rc_quadratic *prc, int topfield);
@@ -157,8 +157,8 @@ void updatePparams( rc_quadratic *prc, int complexity );
 void updateBparams( rc_quadratic *prc, int complexity );
 
 // rate control CURRENT pointers
-rc_quadratic *quadratic_RC;
+extern rc_quadratic *quadratic_RC;
 // rate control object pointers for RDPictureDecision buffering...
-rc_quadratic *quadratic_RC_init, *quadratic_RC_best;
+extern rc_quadratic *quadratic_RC_init, *quadratic_RC_best;
 
 #endif

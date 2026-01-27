@@ -28,21 +28,21 @@
 
 #include "mbuffer.h"
 
-unsigned short  SymmetricalCrossSearchThreshold1;
-unsigned short  SymmetricalCrossSearchThreshold2;
-unsigned short  ConvergeThreshold;
-unsigned short  SubPelThreshold1;
-unsigned short  SubPelThreshold3;
+extern unsigned short  SymmetricalCrossSearchThreshold1;
+extern unsigned short  SymmetricalCrossSearchThreshold2;
+extern unsigned short  ConvergeThreshold;
+extern unsigned short  SubPelThreshold1;
+extern unsigned short  SubPelThreshold3;
 
-byte  **smpUMHEX_SearchState;          //state for fractional pel search
-int  ***smpUMHEX_l0_cost;       //store SAD information needed for forward median and uplayer prediction
-int  ***smpUMHEX_l1_cost;       //store SAD information needed for backward median and uplayer prediction
-byte   *smpUMHEX_flag_intra;
-int     smpUMHEX_flag_intra_SAD;
+extern byte  **smpUMHEX_SearchState;          //state for fractional pel search
+extern int  ***smpUMHEX_l0_cost;       //store SAD information needed for forward median and uplayer prediction
+extern int  ***smpUMHEX_l1_cost;       //store SAD information needed for backward median and uplayer prediction
+extern byte   *smpUMHEX_flag_intra;
+extern int     smpUMHEX_flag_intra_SAD;
 
-int     smpUMHEX_pred_SAD_uplayer;     // Up layer SAD prediction
-short   smpUMHEX_pred_MV_uplayer_X;    // Up layer MV predictor X-component
-short   smpUMHEX_pred_MV_uplayer_Y;    // Up layer MV predictor Y-component
+extern int     smpUMHEX_pred_SAD_uplayer;     // Up layer SAD prediction
+extern short   smpUMHEX_pred_MV_uplayer_X;    // Up layer MV predictor X-component
+extern short   smpUMHEX_pred_MV_uplayer_Y;    // Up layer MV predictor Y-component
 
 void    smpUMHEX_init(void);
 int     smpUMHEX_get_mem(void);

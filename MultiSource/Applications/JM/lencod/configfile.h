@@ -31,7 +31,7 @@ typedef struct {
 
 
 
-InputParameters configinput;
+extern InputParameters configinput;
 
 
 #ifdef INCLUDED_BY_CONFIGFILE_C

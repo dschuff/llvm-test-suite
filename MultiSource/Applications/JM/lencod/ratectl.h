@@ -53,9 +53,9 @@ typedef struct {
 } rc_generic;
 
 // macroblock activity
-int    diffy[16][16];
-int    qp_mbaff[2][2], qp_mbaff[2][2];
-int    delta_qp_mbaff[2][2], delta_qp_mbaff[2][2];
+extern int    diffy[16][16];
+extern int    qp_mbaff[2][2];
+extern int    delta_qp_mbaff[2][2];
 
 // generic functions
 int    Qstep2QP( double Qstep );
@@ -71,9 +71,9 @@ void generic_free( rc_generic **prc );
 void copy_rc_generic( rc_generic *dst, rc_generic *src );
 
 // rate control CURRENT pointers
-rc_generic   *generic_RC;
+extern rc_generic   *generic_RC;
 // rate control object pointers for RDPictureDecision buffering...
-rc_generic   *generic_RC_init,   *generic_RC_best;
+extern rc_generic   *generic_RC_init,   *generic_RC_best;
 
 
 #endif

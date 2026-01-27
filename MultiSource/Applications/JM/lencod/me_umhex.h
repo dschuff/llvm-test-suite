@@ -79,29 +79,29 @@ if(iabs(cand_x - center2_x) <=search_range && iabs(cand_y - center2_y)<= search_
   }                                                                                   \
 }
 
-byte **McostState;                          //!< state for integer pel search
-byte **SearchState;                         //!< state for fractional pel search
+extern byte **McostState;                          //!< state for integer pel search
+extern byte **SearchState;                         //!< state for fractional pel search
 
-int ****fastme_ref_cost;                    //!< store SAD information needed for forward ref-frame prediction
-int ***fastme_l0_cost;                      //!< store SAD information needed for forward median and uplayer prediction
-int ***fastme_l1_cost;                      //!< store SAD information needed for backward median and uplayer prediction
-int ***fastme_l0_cost_bipred;               //!< store SAD information for bipred mode
-int ***fastme_l1_cost_bipred;               //!< store SAD information for bipred mode
-int bipred_flag;                            //!< flag for bipred
-int **fastme_best_cost;                     //!< for multi ref early termination threshold
-int pred_SAD;                               //!<  SAD prediction in use.
-int pred_MV_ref[2], pred_MV_uplayer[2];     //!< pred motion vector by space or temporal correlation,Median is provided
+extern int ****fastme_ref_cost;                    //!< store SAD information needed for forward ref-frame prediction
+extern int ***fastme_l0_cost;                      //!< store SAD information needed for forward median and uplayer prediction
+extern int ***fastme_l1_cost;                      //!< store SAD information needed for backward median and uplayer prediction
+extern int ***fastme_l0_cost_bipred;               //!< store SAD information for bipred mode
+extern int ***fastme_l1_cost_bipred;               //!< store SAD information for bipred mode
+extern int bipred_flag;                            //!< flag for bipred
+extern int **fastme_best_cost;                     //!< for multi ref early termination threshold
+extern int pred_SAD;                               //!<  SAD prediction in use.
+extern int pred_MV_ref[2], pred_MV_uplayer[2];     //!< pred motion vector by space or temporal correlation,Median is provided
 
-int UMHEX_blocktype;                        //!< blocktype for UMHEX SetMotionVectorPredictor
-int predict_point[5][2];
-int SAD_a,SAD_b,SAD_c,SAD_d;
-int Threshold_DSR_MB[8];                    //!<  Threshold for usage of DSR. DSR refer to JVT-Q088
+extern int UMHEX_blocktype;                        //!< blocktype for UMHEX SetMotionVectorPredictor
+extern int predict_point[5][2];
+extern int SAD_a,SAD_b,SAD_c,SAD_d;
+extern int Threshold_DSR_MB[8];                    //!<  Threshold for usage of DSR. DSR refer to JVT-Q088
 //for early termination
-float  Bsize[8];
-float AlphaFourth_1[8];
-float AlphaFourth_2[8];
-byte *flag_intra;
-int  flag_intra_SAD;
+extern float  Bsize[8];
+extern float AlphaFourth_1[8];
+extern float AlphaFourth_2[8];
+extern byte *flag_intra;
+extern int  flag_intra_SAD;
 
 void UMHEX_DefineThreshold(void);
 void UMHEX_DefineThresholdMB(void);
