@@ -26,6 +26,9 @@
 
   #if !defined(ENV_BEOS)
     #define ENV_HAVE_GETPASS
+    #ifdef __EMSCRIPTEN__
+      #undef ENV_HAVE_GETPASS
+    #endif
 
     #if !defined(sun) && !defined(_AIX)
       #define ENV_HAVE_TIMEGM
