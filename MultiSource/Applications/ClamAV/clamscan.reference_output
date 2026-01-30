@@ -1,7 +1,3 @@
-LibClamAV Warning: **************************************************
-LibClamAV Warning: ***  The virus database is older than 7 days!  ***
-LibClamAV Warning: ***   Please update it as soon as possible.    ***
-LibClamAV Warning: **************************************************
 Initializing the engine (devel-20071218)
 
 Initializing phishcheck module
@@ -28,6 +24,10 @@ in cli_cvdload()
 
 MD5(.tar.gz) = %s
 
+LibClamAV Warning: **************************************************
+LibClamAV Warning: ***  The virus database is older than 7 days!  ***
+LibClamAV Warning: ***   Please update it as soon as possible.    ***
+LibClamAV Warning: **************************************************
 in cli_untgz()
 
 cli_untgz: Unpacking %s
@@ -1009,14 +1009,14 @@ Recognized %s file
 
 clam.exe.bz2: OK
 Scanning clam-v2.rar
-LibClamAV Warning: RAR code not compiled-in
 Recognized %s file
 
+LibClamAV Warning: RAR code not compiled-in
 clam-v2.rar: OK
 Scanning clam-v3.rar
-LibClamAV Warning: RAR code not compiled-in
 Recognized %s file
 
+LibClamAV Warning: RAR code not compiled-in
 clam-v3.rar: OK
 Scanning clam.zip
 Recognized %s file

@@ -1218,15 +1218,19 @@ int cl_load(const char *path, struct cl_engine **engine, unsigned int *signo, un
 {
 	struct stat sb;
 	int ret;
+    char *real_path = realpath(path, NULL);
+    const char *used_path = real_path ? real_path : path;
 
 
-    if(stat(path, &sb) == -1) {
-        cli_errmsg("cl_loaddbdir(): Can't get status of %s\n", path);
+    if(stat(used_path, &sb) == -1) {
+        cli_errmsg("cl_loaddbdir(): Can't get status of %s\n", used_path);
+        free(real_path);
         return CL_EIO;
     }
 
     if((ret = cli_initengine(engine, options))) {
 	cl_free(*engine);
+        free(real_path);
 	return ret;
     }
 
@@ -1234,18 +1238,20 @@ int cl_load(const char *path, struct cl_engine **engine, unsigned int *signo, un
 
     switch(sb.st_mode & S_IFMT) {
 	case S_IFREG: 
-	    ret = cli_load(path, engine, signo, options);
+	    ret = cli_load(used_path, engine, signo, options);
 	    break;
 
 	case S_IFDIR:
-	    ret = cli_loaddbdir(path, engine, signo, options);
+	    ret = cli_loaddbdir(used_path, engine, signo, options);
 	    break;
 
 	default:
-	    cli_errmsg("cl_load(%s): Not supported database file type\n", path);
+	    cli_errmsg("cl_load(%s): Not supported database file type\n", used_path);
+            free(real_path);
 	    return CL_EOPEN;
     }
 
+    free(real_path);
     return ret;
 }
 
