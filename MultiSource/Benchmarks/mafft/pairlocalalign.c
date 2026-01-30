@@ -1164,7 +1164,18 @@ int main( int argc, char *argv[] )
 		}
 	}
 	else
-		infp = stdin;
+	{
+		infp = tmpfile();
+		if( !infp )
+		{
+			fprintf( stderr, "Cannot open temporary file\n" );
+			exit( 1 );
+		}
+		int c;
+		while( ( c = getc( stdin ) ) != EOF )
+			putc( c, infp );
+		rewind( infp );
+	}
 
 	getnumlen( infp );
 	rewind( infp );
