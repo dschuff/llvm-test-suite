@@ -7,7 +7,25 @@
 
 using namespace std;
 
-int Ack(int M, int N) { return(M ? (Ack(M-1,N ? Ack(M,(N-1)) : 1)) : N+1); }
+int Ack(int M, int N) {
+    int stack[100000];
+    int top = 0;
+    stack[top++] = M;
+    while (top > 0) {
+        M = stack[--top];
+        if (M == 0) {
+            N = N + 1;
+        } else if (N == 0) {
+            stack[top++] = M - 1;
+            N = 1;
+        } else {
+            stack[top++] = M - 1;
+            stack[top++] = M;
+            N = N - 1;
+        }
+    }
+    return N;
+}
 
 int main(int argc, char *argv[]) {
 #ifdef SMALL_PROBLEM_SIZE
