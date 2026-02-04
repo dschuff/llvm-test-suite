@@ -90,11 +90,9 @@ extern StorablePicture **listX[6];
 extern ColocatedParams *Co_located;
 
 extern StorablePicture *no_reference_picture;
-int non_conforming_stream;
+int non_conforming_stream = 0;
 
-StorablePicture *dec_picture;
-
-OldSliceParams old_slice;
+StorablePicture *dec_picture = NULL;
 
 void MbAffPostProc()
 {

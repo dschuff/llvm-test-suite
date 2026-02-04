@@ -35,7 +35,7 @@
 extern void tracebits(const char *trace_str,  int len,  int info,int value1);
 
 
-int UsedBits;      // for internal statistics, is adjusted by se_v, ue_v, u_1
+int UsedBits = 0;      // for internal statistics, is adjusted by se_v, ue_v, u_1
 
 // Note that all NA values are filled with 0
 

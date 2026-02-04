@@ -29,7 +29,7 @@
 #include "image.h"
 #include "memalloc.h"
 
-FrameStore* out_buffer;
+FrameStore* out_buffer = NULL;
 
 StorablePicture *pending_output = NULL;
 int              pending_output_state = FRAME;

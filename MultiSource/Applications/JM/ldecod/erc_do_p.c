@@ -27,7 +27,7 @@
 #include "image.h"
 
 extern int erc_mvperMB;
-struct img_par *erc_img;
+struct img_par *erc_img = NULL;
 
 // picture error concealment
 // concealment_head points to first node in list, concealment_end points to

@@ -157,8 +157,8 @@ void sliding_window_poc_management(StorablePicture *p);
 void write_lost_non_ref_pic(int poc, int p_out);
 void write_lost_ref_after_idr(int pos);
 
-FrameStore *last_out_fs;
-int pocs_in_dpb[100];
+extern FrameStore *last_out_fs;
+extern int pocs_in_dpb[100];
 int comp(const void *, const void *);
 
 

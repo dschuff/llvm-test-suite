@@ -23,8 +23,8 @@
 
 objectBuffer_t *erc_object_list = NULL;
 ercVariables_t *erc_errorVar = NULL;
-frame erc_recfr;
-int erc_mvperMB;
+frame erc_recfr = {0};
+int erc_mvperMB = 0;
 
 /*!
  ************************************************************************

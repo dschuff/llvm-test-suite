@@ -52,8 +52,8 @@ extern int quant_inter_default[16];
 extern int quant8_intra_default[64];
 extern int quant8_inter_default[64];
 
-seq_parameter_set_rbsp_t SeqParSet[MAXSPS];
-pic_parameter_set_rbsp_t PicParSet[MAXPPS];
+seq_parameter_set_rbsp_t SeqParSet[MAXSPS] = {{{0}}};
+pic_parameter_set_rbsp_t PicParSet[MAXPPS] = {{{0}}};
 
 extern StorablePicture* dec_picture;
 

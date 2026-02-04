@@ -24,7 +24,7 @@
 #include <math.h>
 
 
-int   **cofAC8x8_intra, ****cofAC8x8_iintra; // [level/run][scan_pos]
+extern int   **cofAC8x8_intra, ****cofAC8x8_iintra; // [level/run][scan_pos]
 
 
 void intrapred_luma8x8(int img_x,int img_y, int *left_available, int *up_available, int *all_available);

@@ -41,39 +41,39 @@ typedef unsigned char  byte;                     //!<  8 bit unsigned
 typedef unsigned short imgpel;                  //!<  Pixel type definition (16 bit for FRExt)
 //typedef unsigned char  imgpel;                //!<  Pixel type definition (8 bit without FRExt)
 
-pic_parameter_set_rbsp_t *active_pps;
-seq_parameter_set_rbsp_t *active_sps;
+extern pic_parameter_set_rbsp_t *active_pps;
+extern seq_parameter_set_rbsp_t *active_sps;
 
 // global picture format dependent buffers, memory allocation in decod.c
-imgpel **imgY_ref;                              //!< reference frame find snr
-imgpel ***imgUV_ref;
+extern imgpel **imgY_ref;                              //!< reference frame find snr
+extern imgpel ***imgUV_ref;
 
-int **PicPos;
-int  ReMapRef[20];
+extern int **PicPos;
+extern int  ReMapRef[20];
 // B pictures
-int  Bframe_ctr;
-int  frame_no;
+extern int  Bframe_ctr;
+extern int  frame_no;
 
-int  g_nFrame;
+extern int  g_nFrame;
 
 // For MB level frame/field coding
-int  TopFieldForSkip_Y[16][16];
-int  TopFieldForSkip_UV[2][16][16];
+extern int  TopFieldForSkip_Y[16][16];
+extern int  TopFieldForSkip_UV[2][16][16];
 
-int  InvLevelScale4x4Luma_Intra[6][4][4];
-int  InvLevelScale4x4Chroma_Intra[2][6][4][4];
+extern int  InvLevelScale4x4Luma_Intra[6][4][4];
+extern int  InvLevelScale4x4Chroma_Intra[2][6][4][4];
 
-int  InvLevelScale4x4Luma_Inter[6][4][4];
-int  InvLevelScale4x4Chroma_Inter[2][6][4][4];
+extern int  InvLevelScale4x4Luma_Inter[6][4][4];
+extern int  InvLevelScale4x4Chroma_Inter[2][6][4][4];
 
-int  InvLevelScale8x8Luma_Intra[6][8][8];
+extern int  InvLevelScale8x8Luma_Intra[6][8][8];
 
-int  InvLevelScale8x8Luma_Inter[6][8][8];
+extern int  InvLevelScale8x8Luma_Inter[6][8][8];
 
-int  *qmatrix[8];
+extern int  *qmatrix[8];
 
 #define ET_SIZE 300      //!< size of error text buffer
-char errortext[ET_SIZE]; //!< buffer for error message for exit with error()
+extern char errortext[ET_SIZE]; //!< buffer for error message for exit with error()
 
 /***********************************************************************
  * T y p e    d e f i n i t i o n s    f o r    T M L
@@ -629,7 +629,7 @@ struct snr_par
   float msse_v;                                //!< Average SSE V
 };
 
-time_t tot_time;
+extern time_t tot_time;
 
 // input parameters from configuration file
 struct inp_par
@@ -686,23 +686,23 @@ typedef struct old_slice_par
 extern OldSliceParams old_slice;
 
 // files
-int p_out;                    //!< file descriptor to output YUV file
+extern int p_out;                    //!< file descriptor to output YUV file
 //FILE *p_out2;                    //!< pointer to debug output YUV file
-int p_ref;                    //!< pointer to input original reference YUV file file
+extern int p_ref;                    //!< pointer to input original reference YUV file file
 
-FILE *p_log;                    //!< SNR file
+extern FILE *p_log;                    //!< SNR file
 
 #if TRACE
-FILE *p_trace;
+extern FILE *p_trace;
 #endif
 
 // Redundant slices
-unsigned int previous_frame_num;          //!< frame number of previous slice
-int ref_flag[17];                //!< 0: i-th previous frame is incorrect
+extern unsigned int previous_frame_num;          //!< frame number of previous slice
+extern int ref_flag[17];                //!< 0: i-th previous frame is incorrect
                                  //!< non-zero: i-th previous frame is correct
-int Is_primary_correct;          //!< if primary frame is correct, 0: incorrect
-int Is_redundant_correct;        //!< if redundant frame is correct, 0:incorrect
-int redundant_slice_ref_idx;     //!< reference index of redundant slice
+extern int Is_primary_correct;          //!< if primary frame is correct, 0: incorrect
+extern int Is_redundant_correct;        //!< if redundant frame is correct, 0:incorrect
+extern int redundant_slice_ref_idx;     //!< reference index of redundant slice
 void Error_tracking(void);
 
 // prototypes
@@ -745,7 +745,7 @@ int  intrapred_luma_16x16(struct img_par *img,int predmode);
 void intrapred_chroma(struct img_par *img, int uv);
 
 // SLICE function pointers
-int  (*nal_startcode_follows) (struct img_par*, int );
+extern int  (*nal_startcode_follows) (struct img_par*, int );
 
 // NAL functions TML/CABAC bitstream
 int  uvlc_startcode_follows(struct img_par *img, int dummy);

@@ -43,17 +43,17 @@ static int  is_short_term_reference(FrameStore* fs);
 static int  is_long_term_reference(FrameStore* fs);
 void gen_field_ref_ids(StorablePicture *p);
 
-DecodedPictureBuffer dpb;
+DecodedPictureBuffer dpb = {0};
 
-StorablePicture **listX[6];
+StorablePicture **listX[6] = {NULL};
 
-StorablePicture *no_reference_picture; //!< dummy storable picture for recovery point
+StorablePicture *no_reference_picture = NULL; //!< dummy storable picture for recovery point
 
 ColocatedParams *Co_located = NULL;
 
 extern StorablePicture *dec_picture;
 
-int listXsize[6];
+int listXsize[6] = {0};
 
 #define MAX_LIST_SIZE 33
 

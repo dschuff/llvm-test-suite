@@ -26,7 +26,7 @@
 #include "mb_access.h"
 #include "loopfilter.h"
 
-byte mixedModeEdgeFlag, fieldModeFilteringFlag;
+byte mixedModeEdgeFlag = 0, fieldModeFilteringFlag = 0;
 
 /*********************************************************************************************************/
 

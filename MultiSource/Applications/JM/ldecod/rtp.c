@@ -107,7 +107,7 @@
 #include <netinet/in.h>
 #endif
 
-FILE *bits;
+extern FILE *bits;
 
 int RTPReadPacket (RTPpacket_t *p, FILE *bits);
 

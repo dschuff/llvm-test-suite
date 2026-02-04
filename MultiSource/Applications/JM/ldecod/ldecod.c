@@ -95,9 +95,9 @@ extern ColocatedParams *Co_located;
 extern FILE* bits;
 extern StorablePicture* dec_picture;
 
-struct inp_par    *input;       //!< input parameters from input configuration file
-struct snr_par    *snr;         //!< statistics
-struct img_par    *img;         //!< image parameters
+struct inp_par    *input = NULL;       //!< input parameters from input configuration file
+struct snr_par    *snr = NULL;         //!< statistics
+struct img_par    *img = NULL;         //!< image parameters
 
 int global_init_done = 0;
 
