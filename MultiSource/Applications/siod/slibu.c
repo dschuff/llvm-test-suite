@@ -54,6 +54,12 @@
 #include <dl.h>
 #endif
 
+#ifdef __EMSCRIPTEN__
+char *getpass(const char *prompt) {
+  return "";
+}
+#endif
+
 #if defined(__osf__) || defined(sun) || defined(linux) || defined(sgi)
 #include <dlfcn.h>
 #endif
@@ -551,6 +557,8 @@ LISP lmemref_byte(LISP addr)
 
 LISP lexit(LISP val)
 {int iflag = no_interrupt(1);
+ printf("exit 0\n");
+ fflush(stdout);
  exit(get_c_long(val));
  no_interrupt(iflag);
  return(NIL);}
@@ -727,7 +735,7 @@ LISP l_readdir(LISP v)
  if (!r) return(NIL);
 #if defined(sun) || defined(sgi) || defined(linux)
  namlen = safe_strlen(r->d_name,r->d_reclen);
-#elif defined(__CYGWIN__)
+#elif defined(__CYGWIN__) || defined(__EMSCRIPTEN__)
  namlen = strlen(r->d_name);
 #else
  namlen = r->d_namlen;
@@ -1962,7 +1970,7 @@ int __stdcall siod_main(int argc,char **argv, char **env)
 	 if ((strncmp(iargv[1],"-v",2) == 0) &&
 	     (atol(&iargv[1][2]) > 0) &&
 	     (iargv[1][2] != '0'))
-	   {printf("Content-type: text/plain\r\n\r\n");
+	   {printf("Content-type: text/plain\n\n");
 	    text_plain_flag = 1;}
 	 if ((strncmp(iargv[1],"-m",2) == 0))
 	   mainflag = atol(&iargv[1][2]);
@@ -2003,6 +2011,8 @@ int __stdcall siod_main(int argc,char **argv, char **env)
 #ifdef VMS
  if (retval == 0) retval = 1;
 #endif
+ printf("exit 0\n");
+ fflush(stdout);
  return(retval);}
 
 long position_script(FILE *f,char *buff,size_t bufflen)

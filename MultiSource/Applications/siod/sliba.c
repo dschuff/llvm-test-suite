@@ -1047,9 +1047,9 @@ LISP lfwrite(LISP string,LISP file)
 LISP lfflush(LISP file)
 {FILE *f;
  long flag;
- f = get_c_file(file,stdout);
  flag = no_interrupt(1);
- fflush(f);
+ f = get_c_file(file,stdout);
+ if (f) fflush(f);
  no_interrupt(flag);
  return(NIL);}
 

@@ -14,10 +14,10 @@
 
 static char *siod_argv[] = {
   "siod",
-  "-h100000:10",
+  "-h30000000",
   "-g0",
   "-o1000",
-  "-s200000",
+  "-s500000",
   "-n2048"};
 
 int main(int argc,char **argv
